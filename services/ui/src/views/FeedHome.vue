@@ -84,18 +84,10 @@ function sharePost() {
   >
     <div
       class="overflow-hidden transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none"
-      :class="isScrolled ? 'h-0 opacity-0' : 'h-fib-7 opacity-100'"
+      :class="isScrolled ? 'h-0 opacity-0' : 'h-fib-4 opacity-100'"
       :inert="isScrolled"
     >
-      <div class="flex h-fib-7 items-center justify-between px-fib-1">
-        <div>
-          <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · FEED</p>
-          <h1 class="type-title-1 mt-fib-1">Home</h1>
-        </div>
-        <button type="button" aria-label="Highlights" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
-          <Sparkles :size="20" :stroke-width="1.8" class="h-5 w-5" aria-hidden="true" />
-        </button>
-      </div>
+      <div class="h-fib-4 px-fib-1"></div>
     </div>
     <div
       class="grid grid-cols-2 gap-fib-1 rounded-xl bg-slate-200/70 p-fib-1 transition-[margin] duration-200 ease-out motion-reduce:transition-none dark:bg-white/[0.06]"
