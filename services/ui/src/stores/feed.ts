@@ -97,8 +97,8 @@ const initialPosts: FeedPost[] = [
     likes: 582,
     liked: true,
     bookmarked: false,
-    image: 'https://images.unsplash.com/photo-1785637495266-c9608353f63a?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Golden sunrise over mountains and clouds',
+    image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Anime illustration',
     comments: [
       {
         id: 201,

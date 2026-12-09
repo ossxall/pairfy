@@ -165,17 +165,21 @@ function sharePost() {
     </div>
   </section>
 
-  <div v-if="feed.posts.length" class="flex flex-col gap-fib-4">
-    <article
-      v-for="post in visiblePosts"
-      :key="post.id"
-      tabindex="0"
-      :aria-label="`Open post by ${post.name}`"
-      class="feed-post group cursor-pointer rounded-2xl border border-slate-200 p-fib-4 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:border-white/10"
-      @click="openPost(post.id)"
-      @keydown.enter.self="openPost(post.id)"
-      @keydown.space.self.prevent="openPost(post.id)"
-    >
+  <div v-if="feed.posts.length" class="feed-post-list flex flex-col">
+    <template v-for="(post, index) in visiblePosts" :key="post.id">
+      <div
+        v-if="index > 0"
+        class="h-px bg-slate-200/70 dark:bg-white/[0.08]"
+        aria-hidden="true"
+      ></div>
+      <article
+        tabindex="0"
+        :aria-label="`Open post by ${post.name}`"
+        class="feed-post group cursor-pointer rounded-2xl border border-transparent p-fib-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500"
+        @click="openPost(post.id)"
+        @keydown.enter.self="openPost(post.id)"
+        @keydown.space.self.prevent="openPost(post.id)"
+      >
       <div class="flex gap-fib-3">
         <img
           v-if="post.avatarUrl"
@@ -236,7 +240,8 @@ function sharePost() {
           </div>
         </div>
       </div>
-    </article>
+      </article>
+    </template>
   </div>
   <div v-else class="px-fib-4 py-fib-6 text-center">
     <h2 class="type-title-1">Your timeline is just getting started</h2>
