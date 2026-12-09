@@ -60,10 +60,6 @@ function openPost(id: number) {
   router.push(`/post/${id}`)
 }
 
-function boundedReward(amount: number) {
-  return Math.min(Math.max(Math.floor(amount), 0), 1000)
-}
-
 function boundedEarned(amount: number) {
   return (Number.isFinite(amount) ? Math.min(Math.max(amount, 0), 100) : 0).toFixed(1)
 }
@@ -227,15 +223,6 @@ function sharePost() {
             <div class="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-fib-1">
               <button type="button" aria-label="Save post" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" :class="{ 'text-neutral-900': post.bookmarked }" @click="feed.toggleBookmark(post.id)"><Bookmark :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
               <button type="button" aria-label="Share post" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click="sharePost"><Share2 :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
-              <button
-                type="button"
-                :aria-label="`Redeem ${boundedReward(post.adaReward)} ADA from ${post.name}'s post`"
-                class="type-micro inline-flex shrink-0 items-center gap-fib-1 rounded-full bg-amber-300 px-fib-2 py-fib-1 font-semibold text-amber-950 shadow-sm ring-1 ring-amber-400/80 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-300 dark:hover:bg-amber-200"
-                @click="feed.showToast(`Redeem of ${boundedReward(post.adaReward)} ADA selected`)"
-              >
-                <Sparkles :size="13" :stroke-width="2.2" class="h-fib-3 w-fib-3" aria-hidden="true" />
-                Redeem {{ boundedReward(post.adaReward) }} ADA
-              </button>
             </div>
           </div>
         </div>
