@@ -131,7 +131,7 @@ function sharePost() {
       <img
         src="https://i.pravatar.cc/96?img=33"
         alt="My demo profile avatar"
-        class="avatar-name-aligned h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
+        class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
         loading="lazy"
         decoding="async"
       />
