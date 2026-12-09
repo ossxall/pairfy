@@ -88,27 +88,39 @@ function addComment() {
         </div>
       </article>
 
-      <section aria-label="Reply to post" class="composer-card my-fib-3 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
-        <form class="flex items-center gap-fib-3" @submit.prevent="addComment">
-          <img
-            src="https://i.pravatar.cc/96?img=33"
-            alt="My demo profile avatar"
-            class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
-            loading="lazy"
-            decoding="async"
-          />
-          <label class="min-w-0 flex-1">
-            <span class="sr-only">Write a reply</span>
-            <input
-              v-model="replyDraft"
-              type="text"
-              placeholder="Write your reply"
-              class="input-control w-full rounded-xl bg-slate-100 px-fib-3 py-fib-3 outline-none ring-neutral-700/30 transition placeholder:text-slate-500 focus:ring-2 dark:bg-white/[0.06]"
+      <section aria-label="Reply to post" class="my-fib-3 rounded-2xl border border-slate-200 bg-white p-fib-3 shadow-sm dark:border-white/10 dark:bg-[#18181b]">
+        <form @submit.prevent="addComment">
+          <div class="mb-fib-3">
+            <p class="type-label">Write a comment</p>
+            <p class="type-caption mt-fib-1 text-slate-500 dark:text-slate-400">
+              Replying to {{ post.handle }}
+            </p>
+          </div>
+          <div class="flex items-start gap-fib-3">
+            <img
+              src="https://i.pravatar.cc/96?img=33"
+              alt="My demo profile avatar"
+              class="mt-fib-1 h-fib-5 w-fib-5 shrink-0 rounded-full bg-neutral-200 object-cover dark:bg-neutral-700"
+              loading="lazy"
+              decoding="async"
             />
-          </label>
-          <button type="submit" :disabled="!replyDraft.trim()" aria-label="Post reply" class="rounded-xl bg-neutral-900 p-fib-3 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300">
-            <Send :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
-          </button>
+            <label class="min-w-0 flex-1">
+              <span class="sr-only">Write a comment</span>
+              <textarea
+                v-model="replyDraft"
+                rows="3"
+                placeholder="Share your thoughts..."
+                class="input-control w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-fib-3 py-fib-3 outline-none transition placeholder:text-slate-500 focus:border-neutral-500 focus:ring-2 focus:ring-neutral-700/20 dark:border-white/10 dark:bg-white/[0.04] dark:focus:border-neutral-500 dark:focus:ring-white/10"
+              ></textarea>
+            </label>
+          </div>
+          <div class="mt-fib-3 flex flex-wrap items-center justify-between gap-fib-2 border-t border-slate-100 pt-fib-3 dark:border-white/[0.08]">
+            <p class="type-caption text-slate-500 dark:text-slate-400">Join the conversation</p>
+            <button type="submit" :disabled="!replyDraft.trim()" aria-label="Post reply" class="type-label inline-flex shrink-0 items-center gap-fib-2 rounded-xl bg-neutral-900 px-fib-3 py-fib-2 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300">
+              <Send :size="18" :stroke-width="1.8" class="h-[18px] w-[18px]" aria-hidden="true" />
+              Reply
+            </button>
+          </div>
         </form>
       </section>
 
