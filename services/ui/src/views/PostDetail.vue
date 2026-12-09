@@ -52,7 +52,7 @@ function addComment() {
             v-if="post.avatarUrl"
             :src="post.avatarUrl"
             :alt="`${post.name} avatar`"
-            class="type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
+            class="avatar-name-aligned type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
             :class="post.avatarColor"
             loading="lazy"
             decoding="async"
@@ -61,7 +61,7 @@ function addComment() {
             v-else
             :aria-label="`${post.name} avatar`"
             role="img"
-            class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
+            class="avatar-name-aligned type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
             :class="post.avatarColor"
           >{{ post.avatarInitials }}</span>
           <div class="min-w-0 flex-1">
@@ -122,7 +122,7 @@ function addComment() {
               v-if="comment.avatarUrl"
               :src="comment.avatarUrl"
               :alt="`${comment.name} avatar`"
-              class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
+              class="avatar-name-aligned h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
               :class="comment.avatarColor"
               loading="lazy"
               decoding="async"
@@ -131,7 +131,7 @@ function addComment() {
               v-else
               :aria-label="`${comment.name} avatar`"
               role="img"
-              class="type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
+              class="avatar-name-aligned type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
               :class="comment.avatarColor"
             >{{ comment.avatarInitials }}</span>
             <div class="min-w-0 flex-1">

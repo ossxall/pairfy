@@ -199,6 +199,10 @@ a {
   background: var(--surface-app);
 }
 
+.avatar-name-aligned {
+  margin-top: calc((var(--spacing-fib-5) - var(--type-label-line)) / 2);
+}
+
 .composer-card {
   background: var(--surface-app);
 }
