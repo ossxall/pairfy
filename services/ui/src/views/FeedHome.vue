@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   Bookmark,
   CalendarClock,
@@ -20,9 +20,40 @@ import { useFeedStore } from '../stores/feed'
 
 const feed = useFeedStore()
 const router = useRouter()
+const isScrolled = ref(false)
+const isHidden = ref(false)
+let lastScrollY = 0
 const visiblePosts = computed(() =>
   feed.activeTab === 'following' ? feed.posts.filter((post) => post.following) : feed.posts,
 )
+
+function updateScrollState() {
+  const currentScrollY = window.scrollY
+  const scrollDelta = currentScrollY - lastScrollY
+
+  if (currentScrollY <= 24) {
+    isScrolled.value = false
+    isHidden.value = false
+    lastScrollY = currentScrollY
+  } else {
+    isScrolled.value = true
+    if (Math.abs(scrollDelta) > 2) {
+      isHidden.value = scrollDelta > 0
+      lastScrollY = currentScrollY
+    }
+  }
+}
+
+onMounted(() => {
+  lastScrollY = window.scrollY
+  isScrolled.value = lastScrollY > 24
+  updateScrollState()
+  window.addEventListener('scroll', updateScrollState, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollState)
+})
 
 function openPost(id: number) {
   router.push(`/post/${id}`)
@@ -47,29 +78,47 @@ function sharePost() {
 </script>
 
 <template>
-  <header class="sticky top-0 z-20 bg-[#f4f4f5]/70 backdrop-blur-md dark:bg-[#09090b]/70">
-    <div class="flex h-fib-7 items-center justify-between px-fib-1">
-      <div>
-        <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · FEED</p>
-        <h1 class="type-title-1 mt-fib-1">Home</h1>
+  <header
+    class="sticky top-0 z-20 bg-[#f4f4f5]/70 backdrop-blur-md transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-[#09090b]/70"
+    :class="{ '-translate-y-full': isHidden }"
+  >
+    <div
+      class="overflow-hidden transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none"
+      :class="isScrolled ? 'h-0 opacity-0' : 'h-fib-7 opacity-100'"
+      :inert="isScrolled"
+    >
+      <div class="flex h-fib-7 items-center justify-between px-fib-1">
+        <div>
+          <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · FEED</p>
+          <h1 class="type-title-1 mt-fib-1">Home</h1>
+        </div>
+        <button type="button" aria-label="Highlights" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
+          <Sparkles :size="20" :stroke-width="1.8" class="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
-      <button type="button" aria-label="Highlights" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
-        <Sparkles :size="20" :stroke-width="1.8" class="h-5 w-5" aria-hidden="true" />
-      </button>
     </div>
-    <div class="mb-fib-3 grid grid-cols-2 gap-fib-1 rounded-xl bg-slate-200/70 p-fib-1 dark:bg-white/[0.06]">
+    <div
+      class="grid grid-cols-2 gap-fib-1 rounded-xl bg-slate-200/70 p-fib-1 transition-[margin] duration-200 ease-out motion-reduce:transition-none dark:bg-white/[0.06]"
+      :class="isScrolled ? 'mb-0' : 'mb-fib-3'"
+    >
       <button
         type="button"
-        class="type-label rounded-lg py-fib-2 text-slate-500 transition dark:text-slate-400"
-        :class="{ '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'for-you' }"
+        class="type-label rounded-lg text-slate-500 transition dark:text-slate-400"
+        :class="[
+          isScrolled ? 'py-fib-1' : 'py-fib-2',
+          { '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'for-you' },
+        ]"
         @click="feed.activeTab = 'for-you'"
       >
         For you
       </button>
       <button
         type="button"
-        class="type-label rounded-lg py-fib-2 text-slate-500 transition dark:text-slate-400"
-        :class="{ '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'following' }"
+        class="type-label rounded-lg text-slate-500 transition dark:text-slate-400"
+        :class="[
+          isScrolled ? 'py-fib-1' : 'py-fib-2',
+          { '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'following' },
+        ]"
         @click="feed.activeTab = 'following'"
       >
         Following
