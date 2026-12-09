@@ -135,7 +135,6 @@ function sharePost() {
         decoding="async"
       />
       <div class="min-w-0 flex-1">
-        <p class="type-label mb-fib-2 text-slate-700 dark:text-slate-200">Share with your community</p>
         <textarea
           v-model="feed.draft"
           aria-label="Share something with your community"
