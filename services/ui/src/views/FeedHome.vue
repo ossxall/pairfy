@@ -79,7 +79,13 @@ function sharePost() {
 
   <section aria-label="Crear publicación" class="composer-card mb-fib-4 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
     <div class="flex gap-fib-3">
-      <span aria-label="Avatar de Mi perfil demo" role="img" class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-100">MD</span>
+      <img
+        src="https://i.pravatar.cc/96?img=33"
+        alt="Avatar de Mi perfil demo"
+        class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
+        loading="lazy"
+        decoding="async"
+      />
       <div class="min-w-0 flex-1">
         <p class="type-label mb-fib-2 text-slate-700 dark:text-slate-200">Comparte con tu comunidad</p>
         <textarea
@@ -122,18 +128,27 @@ function sharePost() {
       @keydown.space.self.prevent="openPost(post.id)"
     >
       <div class="flex gap-fib-3">
-        <span :aria-label="`Avatar de ${post.name}`" role="img" class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full" :class="post.avatarColor">{{ post.avatarInitials }}</span>
+        <img
+          v-if="post.avatarUrl"
+          :src="post.avatarUrl"
+          :alt="`Avatar de ${post.name}`"
+          class="type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
+          :class="post.avatarColor"
+          loading="lazy"
+          decoding="async"
+        />
+        <span
+          v-else
+          :aria-label="`Avatar de ${post.name}`"
+          role="img"
+          class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
+          :class="post.avatarColor"
+        >{{ post.avatarInitials }}</span>
         <div class="min-w-0 flex-1">
           <div class="flex min-w-0 flex-wrap items-center gap-fib-1">
             <span class="type-label truncate hover:underline">{{ post.name }}</span>
             <span class="type-caption truncate text-slate-500 dark:text-slate-500">{{ post.handle }}</span>
             <span class="type-caption shrink-0 text-slate-500 dark:text-slate-500">· {{ post.time }}</span>
-            <span
-              :aria-label="`Earned ${boundedEarned(post.earnedAda)} ADA`"
-              class="type-micro ml-fib-1 inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-emerald-100 px-fib-1 py-fib-1 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
-            >
-              Earned {{ boundedEarned(post.earnedAda) }} ADA
-            </span>
             <button type="button" :aria-label="`Más opciones de ${post.name}`" class="ml-auto -mr-fib-3 shrink-0 rounded-full p-fib-3 text-slate-500 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click.stop>
               <Ellipsis :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
             </button>

@@ -9,6 +9,7 @@ export interface FeedComment {
   handle: string
   avatarInitials: string
   avatarColor: string
+  avatarUrl?: string
   time: string
   text: string
 }
@@ -19,6 +20,7 @@ export interface FeedPost {
   handle: string
   avatarInitials: string
   avatarColor: string
+  avatarUrl?: string
   community: string
   time: string
   text: string
@@ -42,6 +44,7 @@ const initialPosts: FeedPost[] = [
     handle: '@lucia.martin',
     avatarInitials: 'LM',
     avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
+    avatarUrl: 'https://i.pravatar.cc/96?img=47',
     community: 'diseño',
     time: '12 min',
     text: 'Un buen diseño no pide atención: hace que todo resulte más fácil. ✨',
@@ -60,6 +63,7 @@ const initialPosts: FeedPost[] = [
         handle: '@diegosalas',
         avatarInitials: 'DS',
         avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=12',
         time: 'hace 8 min',
         text: 'Totalmente. Cuando una interfaz se entiende sin explicaciones, el diseño está haciendo su trabajo.',
       },
@@ -69,6 +73,7 @@ const initialPosts: FeedPost[] = [
         handle: '@marinacosta',
         avatarInitials: 'MC',
         avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=32',
         time: 'hace 5 min',
         text: 'Y se nota muchísimo cuando detrás hubo cuidado por los pequeños detalles.',
       },
@@ -80,6 +85,7 @@ const initialPosts: FeedPost[] = [
     handle: '@noravega',
     avatarInitials: 'NV',
     avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
+    avatarUrl: 'https://i.pravatar.cc/96?img=5',
     community: 'bienestar',
     time: '38 min',
     text: 'Un recordatorio para hoy: descansar también forma parte del camino. 🌿',
@@ -100,6 +106,7 @@ const initialPosts: FeedPost[] = [
         handle: '@claranunez',
         avatarInitials: 'CN',
         avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=16',
         time: 'hace 24 min',
         text: 'Justo necesitaba leer esto. Gracias por recordarlo 🌿',
       },
@@ -109,6 +116,7 @@ const initialPosts: FeedPost[] = [
         handle: '@pablogil',
         avatarInitials: 'PG',
         avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=53',
         time: 'hace 12 min',
         text: 'Descansar también es avanzar. Me encanta la foto.',
       },
@@ -120,6 +128,7 @@ const initialPosts: FeedPost[] = [
     handle: '@alexrios',
     avatarInitials: 'AR',
     avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
+    avatarUrl: 'https://i.pravatar.cc/96?img=68',
     community: 'tecnología',
     time: '1 h',
     text: 'Después de muchas tardes de trabajo, por fin publiqué mi portfolio. Aprendí muchísimo en el proceso. 🚀\n\n¿Qué proyecto personal tienes entre manos?',
@@ -138,6 +147,7 @@ const initialPosts: FeedPost[] = [
         handle: '@sofialeon',
         avatarInitials: 'SL',
         avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=49',
         time: 'hace 42 min',
         text: '¡Felicidades! ¿Qué tecnología usaste para construirlo?',
       },
@@ -147,6 +157,7 @@ const initialPosts: FeedPost[] = [
         handle: '@mateoruiz',
         avatarInitials: 'MR',
         avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
+        avatarUrl: 'https://i.pravatar.cc/96?img=13',
         time: 'hace 18 min',
         text: 'Estoy trabajando en una app para organizar mis lecturas. Publicar algo propio siempre enseña un montón.',
       },
@@ -181,6 +192,7 @@ export const useFeedStore = defineStore('feed', {
         handle: '@mi_perfil_demo',
         avatarInitials: 'MD',
         avatarColor: 'bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-100',
+        avatarUrl: 'https://i.pravatar.cc/96?img=33',
         community: 'general',
         time: 'ahora',
         text,

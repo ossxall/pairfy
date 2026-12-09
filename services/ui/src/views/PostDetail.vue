@@ -48,7 +48,22 @@ function addComment() {
     <template v-if="post">
       <article class="feed-post rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
         <div class="flex gap-fib-3">
-          <span :aria-label="`Avatar de ${post.name}`" role="img" class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full" :class="post.avatarColor">{{ post.avatarInitials }}</span>
+          <img
+            v-if="post.avatarUrl"
+            :src="post.avatarUrl"
+            :alt="`Avatar de ${post.name}`"
+            class="type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
+            :class="post.avatarColor"
+            loading="lazy"
+            decoding="async"
+          />
+          <span
+            v-else
+            :aria-label="`Avatar de ${post.name}`"
+            role="img"
+            class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
+            :class="post.avatarColor"
+          >{{ post.avatarInitials }}</span>
           <div class="min-w-0 flex-1">
             <div class="flex min-w-0 flex-wrap items-center gap-fib-1">
               <span class="type-label truncate">{{ post.name }}</span>
@@ -75,7 +90,13 @@ function addComment() {
 
       <section aria-label="Responder a la publicación" class="composer-card my-fib-3 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
         <form class="flex items-center gap-fib-3" @submit.prevent="addComment">
-          <span aria-label="Avatar de Mi perfil demo" role="img" class="type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-100">MD</span>
+          <img
+            src="https://i.pravatar.cc/96?img=33"
+            alt="Avatar de Mi perfil demo"
+            class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
+            loading="lazy"
+            decoding="async"
+          />
           <label class="min-w-0 flex-1">
             <span class="sr-only">Escribe una respuesta</span>
             <input
@@ -97,7 +118,22 @@ function addComment() {
         </div>
         <div v-if="post.comments.length" class="divide-y divide-slate-200 dark:divide-white/10">
           <article v-for="comment in post.comments" :key="comment.id" class="flex gap-fib-3 py-fib-3 last:pb-0">
-            <span :aria-label="`Avatar de ${comment.name}`" role="img" class="type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full" :class="comment.avatarColor">{{ comment.avatarInitials }}</span>
+            <img
+              v-if="comment.avatarUrl"
+              :src="comment.avatarUrl"
+              :alt="`Avatar de ${comment.name}`"
+              class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
+              :class="comment.avatarColor"
+              loading="lazy"
+              decoding="async"
+            />
+            <span
+              v-else
+              :aria-label="`Avatar de ${comment.name}`"
+              role="img"
+              class="type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
+              :class="comment.avatarColor"
+            >{{ comment.avatarInitials }}</span>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-baseline gap-x-fib-2">
                 <span class="type-label">{{ comment.name }}</span>

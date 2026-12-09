@@ -97,13 +97,6 @@ onMounted(() => feed.applyTheme())
               </button>
             </header>
 
-            <div class="shrink-0 px-fib-3">
-              <RouterLink to="/" class="type-label group flex w-full items-center justify-center gap-fib-2 rounded-xl bg-neutral-900 px-fib-3 py-[11px] text-white transition hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300">
-                <Sparkles :size="17" :stroke-width="2" aria-hidden="true" />
-                Crear publicación
-              </RouterLink>
-            </div>
-
             <nav aria-label="Navegación principal" class="shrink-0 px-fib-2 pb-fib-3 pt-fib-3">
               <p class="type-micro mb-fib-1 px-fib-2 uppercase tracking-[0.12em] text-slate-500 dark:text-slate-500">Tu espacio</p>
               <div class="flex flex-col gap-0.5">
