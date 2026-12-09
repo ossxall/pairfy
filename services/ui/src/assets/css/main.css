@@ -275,24 +275,6 @@ a {
   background: white;
 }
 
-.sidebar-scroll {
-  scrollbar-color: rgb(148 163 184 / 45%) transparent;
-  scrollbar-width: thin;
-}
-
-.sidebar-scroll::-webkit-scrollbar {
-  width: 5px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgb(148 163 184 / 40%);
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgb(100 116 139 / 55%);
-}
-
 .mobile-content-clearance {
   padding-bottom: calc(var(--spacing-fib-7) + env(safe-area-inset-bottom));
 }

@@ -26,53 +26,6 @@ const navItems = computed<{ name: string; icon: Component; active?: boolean; bad
   { name: 'Saved', icon: Bookmark },
   { name: 'Communities', icon: UsersRound },
 ])
-const platformGroups = [
-  {
-    name: 'Most popular',
-    platforms: [
-      { name: 'Facebook', mark: 'f' },
-      { name: 'Instagram', mark: 'ig' },
-      { name: 'WhatsApp', mark: 'wa' },
-      { name: 'YouTube', mark: 'yt' },
-      { name: 'TikTok', mark: 'tk' },
-      { name: 'WeChat', mark: 'wc' },
-      { name: 'LinkedIn', mark: 'in' },
-      { name: 'Telegram', mark: 'tg' },
-      { name: 'Snapchat', mark: 'sc' },
-      { name: 'Kuaishou', mark: 'ks' },
-      { name: 'X (Twitter)', mark: 'x' },
-    ],
-  },
-  {
-    name: 'More platforms',
-    platforms: [
-      { name: 'Bluesky', mark: 'b' },
-      { name: 'Threads', mark: 'th' },
-      { name: 'Mastodon', mark: 'm' },
-      { name: 'GETTR', mark: 'g' },
-      { name: 'Tumblr', mark: 't' },
-      { name: 'Substack Notes', mark: 'sn' },
-      { name: 'Reddit', mark: 'r' },
-      { name: 'Spill', mark: 'sp' },
-      { name: 'Nostr', mark: 'n' },
-      { name: 'Plurk', mark: 'p' },
-      { name: 'Weibo', mark: 'wb' },
-      { name: 'Parler', mark: 'p' },
-      { name: 'Truth Social', mark: 'ts' },
-      { name: 'Pleroma', mark: 'pl' },
-      { name: 'Diaspora', mark: 'd' },
-      { name: 'Friendica', mark: 'fr' },
-      { name: 'Micro.blog', mark: 'mb' },
-      { name: 'Hive Social', mark: 'h' },
-      { name: 'Farcaster', mark: 'fc' },
-      { name: 'CounterSocial', mark: 'cs' },
-      { name: 'Spoutible', mark: 's' },
-      { name: 'Minds', mark: 'mi' },
-      { name: 'Discord', mark: 'dc' },
-    ],
-  },
-]
-
 onMounted(() => feed.applyTheme())
 </script>
 
@@ -119,27 +72,7 @@ onMounted(() => feed.applyTheme())
               </div>
             </nav>
 
-            <section aria-label="Social network directory" class="sidebar-scroll min-h-0 flex-1 overflow-y-auto border-t border-slate-100 px-fib-3 pb-fib-3 dark:border-white/[0.07]">
-              <div class="sticky top-0 z-10 -mx-fib-3 flex items-center justify-between bg-[var(--surface-app)]/95 px-fib-3 pb-fib-2 pt-fib-3 backdrop-blur">
-                <div>
-                  <h2 class="type-label">Social landscape</h2>
-                  <p class="type-micro mt-0.5 text-slate-500 dark:text-slate-400">A world of conversations</p>
-                </div>
-                <span class="type-micro rounded-full bg-slate-100 px-2 py-1 text-slate-600 dark:bg-white/[0.08] dark:text-slate-300">34 networks</span>
-              </div>
-
-              <div v-for="group in platformGroups" :key="group.name" class="mt-fib-2">
-                <h3 class="type-micro mb-1 px-1 uppercase tracking-[0.1em] text-slate-400 dark:text-slate-500">{{ group.name }}</h3>
-                <ul class="flex flex-col gap-px">
-                  <li v-for="platform in group.platforms" :key="platform.name" class="flex min-h-[29px] items-center gap-fib-2 rounded-lg px-1.5 py-1 transition hover:bg-slate-100 dark:hover:bg-white/[0.06]">
-                    <span class="network-mark type-micro flex h-[21px] w-[21px] shrink-0 items-center justify-center rounded-md bg-slate-100 font-semibold text-slate-600 dark:bg-white/[0.08] dark:text-slate-300" aria-hidden="true">{{ platform.mark }}</span>
-                    <span class="type-caption min-w-0 truncate text-slate-600 dark:text-slate-300">{{ platform.name }}</span>
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            <footer class="shrink-0 border-t border-slate-100 px-fib-3 pb-fib-2 pt-fib-2 dark:border-white/[0.07]">
+            <footer class="mt-auto shrink-0 border-t border-slate-100 px-fib-3 pb-fib-2 pt-fib-2 dark:border-white/[0.07]">
               <div class="mb-fib-1 grid grid-cols-2 gap-fib-1">
                 <button
                   type="button"
