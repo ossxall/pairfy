@@ -45,9 +45,9 @@ const initialPosts: FeedPost[] = [
     avatarInitials: 'LM',
     avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
     avatarUrl: 'https://i.pravatar.cc/96?img=47',
-    community: 'diseño',
+    community: 'design',
     time: '12 min',
-    text: 'Un buen diseño no pide atención: hace que todo resulte más fácil. ✨',
+    text: 'Good design does not ask for attention: it just makes everything easier. ✨',
     adaReward: 1,
     earnedAda: 1.6,
     following: true,
@@ -64,8 +64,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'DS',
         avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=12',
-        time: 'hace 8 min',
-        text: 'Totalmente. Cuando una interfaz se entiende sin explicaciones, el diseño está haciendo su trabajo.',
+        time: '8 min ago',
+        text: 'Totally. When an interface makes sense without explanation, the design is doing its job.',
       },
       {
         id: 102,
@@ -74,8 +74,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'MC',
         avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=32',
-        time: 'hace 5 min',
-        text: 'Y se nota muchísimo cuando detrás hubo cuidado por los pequeños detalles.',
+        time: '5 min ago',
+        text: 'And it really shows when there is care behind the small details.',
       },
     ],
   },
@@ -86,9 +86,9 @@ const initialPosts: FeedPost[] = [
     avatarInitials: 'NV',
     avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
     avatarUrl: 'https://i.pravatar.cc/96?img=5',
-    community: 'bienestar',
+    community: 'wellness',
     time: '38 min',
-    text: 'Un recordatorio para hoy: descansar también forma parte del camino. 🌿',
+    text: 'A reminder for today: resting is part of the journey too. 🌿',
     adaReward: 250,
     earnedAda: 1.6,
     following: true,
@@ -98,7 +98,7 @@ const initialPosts: FeedPost[] = [
     liked: true,
     bookmarked: false,
     image: 'https://images.unsplash.com/photo-1785637495266-c9608353f63a?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Amanecer dorado entre montañas y nubes',
+    imageAlt: 'Golden sunrise over mountains and clouds',
     comments: [
       {
         id: 201,
@@ -107,8 +107,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'CN',
         avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=16',
-        time: 'hace 24 min',
-        text: 'Justo necesitaba leer esto. Gracias por recordarlo 🌿',
+        time: '24 min ago',
+        text: 'I really needed to read this. Thanks for the reminder 🌿',
       },
       {
         id: 202,
@@ -117,8 +117,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'PG',
         avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=53',
-        time: 'hace 12 min',
-        text: 'Descansar también es avanzar. Me encanta la foto.',
+        time: '12 min ago',
+        text: 'Resting is moving forward too. Love the photo.',
       },
     ],
   },
@@ -129,9 +129,9 @@ const initialPosts: FeedPost[] = [
     avatarInitials: 'AR',
     avatarColor: 'bg-stone-200 text-stone-700 dark:bg-stone-700 dark:text-stone-200',
     avatarUrl: 'https://i.pravatar.cc/96?img=68',
-    community: 'tecnología',
+    community: 'technology',
     time: '1 h',
-    text: 'Después de muchas tardes de trabajo, por fin publiqué mi portfolio. Aprendí muchísimo en el proceso. 🚀\n\n¿Qué proyecto personal tienes entre manos?',
+    text: 'After many afternoons of work, I finally published my portfolio. I learned so much in the process. 🚀\n\nWhat personal project are you working on?',
     adaReward: 1000,
     earnedAda: 1.6,
     following: false,
@@ -148,8 +148,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'SL',
         avatarColor: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=49',
-        time: 'hace 42 min',
-        text: '¡Felicidades! ¿Qué tecnología usaste para construirlo?',
+        time: '42 min ago',
+        text: 'Congrats! What tech stack did you use to build it?',
       },
       {
         id: 302,
@@ -158,8 +158,8 @@ const initialPosts: FeedPost[] = [
         avatarInitials: 'MR',
         avatarColor: 'bg-neutral-200 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200',
         avatarUrl: 'https://i.pravatar.cc/96?img=13',
-        time: 'hace 18 min',
-        text: 'Estoy trabajando en una app para organizar mis lecturas. Publicar algo propio siempre enseña un montón.',
+        time: '18 min ago',
+        text: 'I\'m working on an app to organize my reading list. Shipping something of your own always teaches you a lot.',
       },
     ],
   },
@@ -188,13 +188,13 @@ export const useFeedStore = defineStore('feed', {
       if (!text) return
       this.posts.unshift({
         id: Date.now(),
-        name: 'Mi perfil demo',
-        handle: '@mi_perfil_demo',
+        name: 'My demo profile',
+        handle: '@my_demo_profile',
         avatarInitials: 'MD',
         avatarColor: 'bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-100',
         avatarUrl: 'https://i.pravatar.cc/96?img=33',
         community: 'general',
-        time: 'ahora',
+        time: 'now',
         text,
         adaReward: 50,
         earnedAda: 1.6,
@@ -207,7 +207,7 @@ export const useFeedStore = defineStore('feed', {
         comments: [],
       })
       this.draft = ''
-      this.showToast('¡Tu publicación se ha publicado!')
+      this.showToast('Your post has been published!')
     },
     toggleLike(id: number) {
       const post = this.posts.find((item) => item.id === id)
@@ -219,13 +219,13 @@ export const useFeedStore = defineStore('feed', {
       const post = this.posts.find((item) => item.id === id)
       if (!post) return
       post.reposts += 1
-      this.showToast('Publicación compartida')
+      this.showToast('Post shared')
     },
     toggleBookmark(id: number) {
       const post = this.posts.find((item) => item.id === id)
       if (!post) return
       post.bookmarked = !post.bookmarked
-      this.showToast(post.bookmarked ? 'Añadido a Guardados' : 'Eliminado de Guardados')
+      this.showToast(post.bookmarked ? 'Added to Saved' : 'Removed from Saved')
     },
     showToast(message: string) {
       this.toast = message

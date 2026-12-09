@@ -18,11 +18,11 @@ function addComment() {
 
   const comment: FeedComment = {
     id: Date.now(),
-    name: 'Mi perfil demo',
-    handle: '@mi_perfil_demo',
+    name: 'My demo profile',
+    handle: '@my_demo_profile',
     avatarInitials: 'MD',
     avatarColor: 'bg-neutral-200 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-100',
-    time: 'ahora',
+    time: 'now',
     text,
   }
 
@@ -36,12 +36,12 @@ function addComment() {
 <template>
   <div>
     <header class="sticky top-0 z-20 flex h-fib-7 items-center gap-fib-3 bg-[#f4f4f5]/85 px-fib-1 backdrop-blur-md dark:bg-[#09090b]/85">
-      <RouterLink to="/" aria-label="Volver al feed" class="rounded-full p-fib-3 transition hover:bg-neutral-900/10 dark:hover:bg-white/10">
+      <RouterLink to="/" aria-label="Back to feed" class="rounded-full p-fib-3 transition hover:bg-neutral-900/10 dark:hover:bg-white/10">
         <ArrowLeft :size="20" :stroke-width="1.8" aria-hidden="true" />
       </RouterLink>
       <div>
-        <p class="type-micro uppercase text-slate-500 dark:text-slate-400">PAIRFY · COMUNIDAD</p>
-        <h1 class="type-title-2">Publicación</h1>
+        <p class="type-micro uppercase text-slate-500 dark:text-slate-400">PAIRFY · COMMUNITY</p>
+        <h1 class="type-title-2">Post</h1>
       </div>
     </header>
 
@@ -51,7 +51,7 @@ function addComment() {
           <img
             v-if="post.avatarUrl"
             :src="post.avatarUrl"
-            :alt="`Avatar de ${post.name}`"
+            :alt="`${post.name} avatar`"
             class="type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
             :class="post.avatarColor"
             loading="lazy"
@@ -59,7 +59,7 @@ function addComment() {
           />
           <span
             v-else
-            :aria-label="`Avatar de ${post.name}`"
+            :aria-label="`${post.name} avatar`"
             role="img"
             class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
             :class="post.avatarColor"
@@ -77,36 +77,36 @@ function addComment() {
             <div class="type-caption mt-fib-4 flex flex-wrap items-center gap-fib-4 border-b border-slate-200 pb-fib-3 text-slate-500 dark:border-white/10 dark:text-slate-400">
               <span class="inline-flex items-center gap-fib-2">
                 <MessageCircleMore :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
-                {{ post.replies }} respuestas
+                {{ post.replies }} replies
               </span>
               <span class="inline-flex items-center gap-fib-2">
                 <Heart :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
-                {{ post.likes }} Me gusta
+                {{ post.likes }} likes
               </span>
             </div>
           </div>
         </div>
       </article>
 
-      <section aria-label="Responder a la publicación" class="composer-card my-fib-3 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
+      <section aria-label="Reply to post" class="composer-card my-fib-3 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
         <form class="flex items-center gap-fib-3" @submit.prevent="addComment">
           <img
             src="https://i.pravatar.cc/96?img=33"
-            alt="Avatar de Mi perfil demo"
+            alt="My demo profile avatar"
             class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
             loading="lazy"
             decoding="async"
           />
           <label class="min-w-0 flex-1">
-            <span class="sr-only">Escribe una respuesta</span>
+            <span class="sr-only">Write a reply</span>
             <input
               v-model="replyDraft"
               type="text"
-              placeholder="Escribe tu respuesta"
+              placeholder="Write your reply"
               class="input-control w-full rounded-xl bg-slate-100 px-fib-3 py-fib-3 outline-none ring-neutral-700/30 transition placeholder:text-slate-500 focus:ring-2 dark:bg-white/[0.06]"
             />
           </label>
-          <button type="submit" :disabled="!replyDraft.trim()" aria-label="Publicar respuesta" class="rounded-xl bg-neutral-900 p-fib-3 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300">
+          <button type="submit" :disabled="!replyDraft.trim()" aria-label="Post reply" class="rounded-xl bg-neutral-900 p-fib-3 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300">
             <Send :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
           </button>
         </form>
@@ -114,14 +114,14 @@ function addComment() {
 
       <section aria-labelledby="comments-heading" class="overflow-hidden rounded-2xl border border-slate-200 p-fib-4 dark:border-white/10">
         <div class="border-b border-slate-200 pb-fib-3 dark:border-white/10">
-          <h2 id="comments-heading" class="type-title-2">Comentarios</h2>
+          <h2 id="comments-heading" class="type-title-2">Comments</h2>
         </div>
         <div v-if="post.comments.length" class="divide-y divide-slate-200 dark:divide-white/10">
           <article v-for="comment in post.comments" :key="comment.id" class="flex gap-fib-3 py-fib-3 last:pb-0">
             <img
               v-if="comment.avatarUrl"
               :src="comment.avatarUrl"
-              :alt="`Avatar de ${comment.name}`"
+              :alt="`${comment.name} avatar`"
               class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
               :class="comment.avatarColor"
               loading="lazy"
@@ -129,7 +129,7 @@ function addComment() {
             />
             <span
               v-else
-              :aria-label="`Avatar de ${comment.name}`"
+              :aria-label="`${comment.name} avatar`"
               role="img"
               class="type-caption flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
               :class="comment.avatarColor"
@@ -145,16 +145,16 @@ function addComment() {
           </article>
         </div>
         <p v-else class="type-body py-fib-3 text-slate-500 dark:text-slate-400">
-          Todavía no hay comentarios. ¡Sé la primera persona en responder!
+          No comments yet. Be the first to reply!
         </p>
       </section>
     </template>
 
     <section v-else class="rounded-2xl border border-slate-200 px-fib-4 py-fib-5 text-center dark:border-white/10">
-      <h2 class="type-title-2">No encontramos esta publicación</h2>
-      <p class="type-body mt-fib-2 text-slate-500 dark:text-slate-400">Puede que se haya eliminado o que el enlace no sea válido.</p>
+      <h2 class="type-title-2">We couldn't find this post</h2>
+      <p class="type-body mt-fib-2 text-slate-500 dark:text-slate-400">It may have been deleted or the link may be invalid.</p>
       <RouterLink to="/" class="type-label mt-fib-3 inline-flex rounded-xl bg-neutral-900 px-fib-4 py-fib-3 text-white dark:bg-neutral-200 dark:text-neutral-950">
-        Volver al feed
+        Back to feed
       </RouterLink>
     </section>
   </div>

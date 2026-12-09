@@ -39,9 +39,9 @@ function boundedEarned(amount: number) {
 function sharePost() {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(window.location.href)
-    feed.showToast('Enlace copiado al portapapeles')
+    feed.showToast('Link copied to clipboard')
   } else {
-    feed.showToast('Comparte esta publicación con tus amigos')
+    feed.showToast('Share this post with your friends')
   }
 }
 </script>
@@ -50,10 +50,10 @@ function sharePost() {
   <header class="sticky top-0 z-20 bg-[#f4f4f5]/70 backdrop-blur-md dark:bg-[#09090b]/70">
     <div class="flex h-fib-7 items-center justify-between px-fib-1">
       <div>
-        <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · COMUNIDAD</p>
-        <h1 class="type-title-1 mt-fib-1">Tu inicio</h1>
+        <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · COMMUNITY</p>
+        <h1 class="type-title-1 mt-fib-1">Home</h1>
       </div>
-      <button type="button" aria-label="Destacados" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
+      <button type="button" aria-label="Highlights" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
         <Sparkles :size="20" :stroke-width="1.8" class="h-5 w-5" aria-hidden="true" />
       </button>
     </div>
@@ -64,7 +64,7 @@ function sharePost() {
         :class="{ '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'for-you' }"
         @click="feed.activeTab = 'for-you'"
       >
-        Para ti
+        For you
       </button>
       <button
         type="button"
@@ -72,36 +72,36 @@ function sharePost() {
         :class="{ '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'following' }"
         @click="feed.activeTab = 'following'"
       >
-        Siguiendo
+        Following
       </button>
     </div>
   </header>
 
-  <section aria-label="Crear publicación" class="composer-card mb-fib-4 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
+  <section aria-label="Create post" class="composer-card mb-fib-4 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
     <div class="flex gap-fib-3">
       <img
         src="https://i.pravatar.cc/96?img=33"
-        alt="Avatar de Mi perfil demo"
+        alt="My demo profile avatar"
         class="h-fib-5 w-fib-5 shrink-0 rounded-full object-cover bg-neutral-200 dark:bg-neutral-700"
         loading="lazy"
         decoding="async"
       />
       <div class="min-w-0 flex-1">
-        <p class="type-label mb-fib-2 text-slate-700 dark:text-slate-200">Comparte con tu comunidad</p>
+        <p class="type-label mb-fib-2 text-slate-700 dark:text-slate-200">Share with your community</p>
         <textarea
           v-model="feed.draft"
-          aria-label="Comparte algo con tu comunidad"
-          placeholder="¿Qué te gustaría compartir?"
+          aria-label="Share something with your community"
+          placeholder="What would you like to share?"
           rows="2"
           class="composer-input w-full resize-none rounded-xl bg-slate-100 px-fib-3 py-fib-3 outline-none ring-neutral-700/30 transition placeholder:text-slate-500 focus:ring-2 dark:bg-white/[0.06] dark:placeholder:text-slate-500"
         ></textarea>
         <div class="mt-fib-3 flex flex-wrap items-center justify-between gap-fib-2">
           <div class="flex flex-wrap items-center gap-fib-1 text-neutral-900 dark:text-neutral-300">
-            <button type="button" aria-label="Añadir foto" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Image :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
-            <button type="button" aria-label="Añadir GIF" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Clapperboard :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
-            <button type="button" aria-label="Añadir encuesta" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><List :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
-            <button type="button" aria-label="Añadir emoji" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Sticker :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
-            <button type="button" aria-label="Programar publicación" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><CalendarClock :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
+            <button type="button" aria-label="Add photo" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Image :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
+            <button type="button" aria-label="Add GIF" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Clapperboard :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
+            <button type="button" aria-label="Add poll" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><List :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
+            <button type="button" aria-label="Add emoji" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><Sticker :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
+            <button type="button" aria-label="Schedule post" class="shrink-0 rounded-lg p-fib-3 transition hover:bg-neutral-700/10"><CalendarClock :size="19" :stroke-width="1.8" class="h-[19px] w-[19px]" aria-hidden="true" /></button>
           </div>
           <button
             type="button"
@@ -109,7 +109,7 @@ function sharePost() {
             class="type-label ml-auto rounded-xl bg-neutral-900 px-fib-3 py-fib-2 text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300"
             @click="feed.createPost()"
           >
-            Publicar
+            Post
           </button>
         </div>
       </div>
@@ -121,7 +121,7 @@ function sharePost() {
       v-for="post in visiblePosts"
       :key="post.id"
       tabindex="0"
-      :aria-label="`Abrir publicación de ${post.name}`"
+      :aria-label="`Open post by ${post.name}`"
       class="feed-post group cursor-pointer rounded-2xl border border-slate-200 p-fib-4 shadow-sm transition hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:border-white/10"
       @click="openPost(post.id)"
       @keydown.enter.self="openPost(post.id)"
@@ -131,7 +131,7 @@ function sharePost() {
         <img
           v-if="post.avatarUrl"
           :src="post.avatarUrl"
-          :alt="`Avatar de ${post.name}`"
+          :alt="`${post.name} avatar`"
           class="type-label h-fib-5 w-fib-5 shrink-0 rounded-full object-cover"
           :class="post.avatarColor"
           loading="lazy"
@@ -139,7 +139,7 @@ function sharePost() {
         />
         <span
           v-else
-          :aria-label="`Avatar de ${post.name}`"
+          :aria-label="`${post.name} avatar`"
           role="img"
           class="type-label flex h-fib-5 w-fib-5 shrink-0 items-center justify-center rounded-full"
           :class="post.avatarColor"
@@ -149,7 +149,7 @@ function sharePost() {
             <span class="type-label truncate hover:underline">{{ post.name }}</span>
             <span class="type-caption truncate text-slate-500 dark:text-slate-500">{{ post.handle }}</span>
             <span class="type-caption shrink-0 text-slate-500 dark:text-slate-500">· {{ post.time }}</span>
-            <button type="button" :aria-label="`Más opciones de ${post.name}`" class="ml-auto -mr-fib-3 shrink-0 rounded-full p-fib-3 text-slate-500 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click.stop>
+            <button type="button" :aria-label="`More options for ${post.name}`" class="ml-auto -mr-fib-3 shrink-0 rounded-full p-fib-3 text-slate-500 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click.stop>
               <Ellipsis :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" />
             </button>
           </div>
@@ -158,7 +158,7 @@ function sharePost() {
             <img :src="post.image" :alt="post.imageAlt" class="feed-post-image w-full object-cover" />
           </div>
           <div class="type-caption tabular-nums -ml-fib-2 mt-fib-3 flex w-full flex-wrap items-center gap-x-fib-1 gap-y-fib-1 text-slate-500 dark:text-slate-500" @click.stop>
-            <RouterLink :to="`/post/${post.id}`" :aria-label="`${post.replies} respuestas`" class="group/action flex items-center gap-fib-2 transition hover:text-neutral-900" @click.stop>
+            <RouterLink :to="`/post/${post.id}`" :aria-label="`${post.replies} replies`" class="group/action flex items-center gap-fib-2 transition hover:text-neutral-900" @click.stop>
               <span class="rounded-full p-fib-3 transition group-hover/action:bg-neutral-900/10"><MessageCircleMore :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></span>
               <span>{{ post.replies }}</span>
             </RouterLink>
@@ -166,19 +166,19 @@ function sharePost() {
               <span class="rounded-full p-fib-3 transition group-hover/action:bg-neutral-500/10"><Repeat2 :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></span>
               <span>{{ post.reposts }}</span>
             </button>
-            <button type="button" :aria-label="`${post.likes} Me gusta`" class="group/action flex items-center gap-fib-2 transition" :class="post.liked ? 'text-neutral-950 dark:text-white' : 'hover:text-neutral-900 dark:hover:text-white'" @click="feed.toggleLike(post.id)">
+            <button type="button" :aria-label="`${post.likes} likes`" class="group/action flex items-center gap-fib-2 transition" :class="post.liked ? 'text-neutral-950 dark:text-white' : 'hover:text-neutral-900 dark:hover:text-white'" @click="feed.toggleLike(post.id)">
               <span class="rounded-full p-fib-3 transition group-hover/action:bg-neutral-500/10"><Heart :size="21" :stroke-width="1.8" :fill="post.liked ? 'currentColor' : 'none'" class="h-fib-4 w-fib-4" aria-hidden="true" /></span>
               <span>{{ post.likes }}</span>
             </button>
-            <button type="button" aria-label="Ver estadísticas" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900"><ChartNoAxesColumn :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
+            <button type="button" aria-label="View analytics" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900"><ChartNoAxesColumn :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
             <div class="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-fib-1">
-              <button type="button" aria-label="Guardar publicación" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" :class="{ 'text-neutral-900': post.bookmarked }" @click="feed.toggleBookmark(post.id)"><Bookmark :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
-              <button type="button" aria-label="Compartir publicación" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click="sharePost"><Share2 :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
+              <button type="button" aria-label="Save post" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" :class="{ 'text-neutral-900': post.bookmarked }" @click="feed.toggleBookmark(post.id)"><Bookmark :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
+              <button type="button" aria-label="Share post" class="group/action rounded-full p-fib-3 transition hover:bg-neutral-900/10 hover:text-neutral-900" @click="sharePost"><Share2 :size="21" :stroke-width="1.8" class="h-fib-4 w-fib-4" aria-hidden="true" /></button>
               <button
                 type="button"
-                :aria-label="`Redeem ${boundedReward(post.adaReward)} ADA de la publicación de ${post.name}`"
+                :aria-label="`Redeem ${boundedReward(post.adaReward)} ADA from ${post.name}'s post`"
                 class="type-micro inline-flex shrink-0 items-center gap-fib-1 rounded-full bg-amber-300 px-fib-2 py-fib-1 font-semibold text-amber-950 shadow-sm ring-1 ring-amber-400/80 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 dark:bg-amber-300 dark:hover:bg-amber-200"
-                @click="feed.showToast(`Canje de ${boundedReward(post.adaReward)} ADA seleccionado`)"
+                @click="feed.showToast(`Redeem of ${boundedReward(post.adaReward)} ADA selected`)"
               >
                 <Sparkles :size="13" :stroke-width="2.2" class="h-fib-3 w-fib-3" aria-hidden="true" />
                 Redeem {{ boundedReward(post.adaReward) }} ADA
@@ -190,8 +190,8 @@ function sharePost() {
     </article>
   </div>
   <div v-else class="px-fib-4 py-fib-6 text-center">
-    <h2 class="type-title-1">Tu timeline está empezando</h2>
-    <p class="type-body mt-fib-2 text-slate-500 dark:text-slate-400">Sigue algunas cuentas para ver sus publicaciones aquí.</p>
-    <button type="button" class="type-label mt-fib-4 rounded-xl bg-neutral-900 px-fib-4 py-fib-3 text-white dark:bg-neutral-200 dark:text-neutral-950" @click="feed.activeTab = 'for-you'">Explorar publicaciones</button>
+    <h2 class="type-title-1">Your timeline is just getting started</h2>
+    <p class="type-body mt-fib-2 text-slate-500 dark:text-slate-400">Follow a few accounts to see their posts here.</p>
+    <button type="button" class="type-label mt-fib-4 rounded-xl bg-neutral-900 px-fib-4 py-fib-3 text-white dark:bg-neutral-200 dark:text-neutral-950" @click="feed.activeTab = 'for-you'">Explore posts</button>
   </div>
 </template>

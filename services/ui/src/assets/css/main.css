@@ -19,7 +19,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Escala tipográfica Fibonacci: 13, 21 y 34px; base de lectura 15px. */
+  /* Fibonacci type scale: 13, 21, and 34px; 15px reading base. */
   --type-display-size: 2.125rem;
   --type-display-line: 2.625rem;
   --type-display-weight: 700;
@@ -60,7 +60,7 @@
   --type-micro-weight: 500;
   --type-micro-tracking: 0.008em;
 
-  /* Colores de texto y superficie con contraste AA en ambos temas. */
+  /* Text and surface colors with AA contrast in both themes. */
   --surface-app: #f4f4f5;
   --surface-card: #ffffff;
   --surface-raised: #e4e4e7;
