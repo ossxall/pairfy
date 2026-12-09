@@ -113,7 +113,7 @@ onMounted(() => feed.applyTheme())
 
       <!-- Right sidebar -->
       <aside class="hidden min-w-0 lg:block">
-        <div class="sticky top-0 flex flex-col gap-fib-4 py-fib-3">
+        <div class="sticky top-0 flex flex-col gap-fib-4 py-fib-2">
           <label class="relative block">
             <Search :size="18" :stroke-width="1.8" class="absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-500" aria-hidden="true" />
             <input type="search" placeholder="Search topics or communities" class="input-control h-fib-6 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-fib-3 shadow-sm outline-none transition placeholder:text-slate-500 focus:border-neutral-600 dark:border-white/10 dark:bg-[#18181b] dark:focus:border-neutral-600" />
