@@ -14,6 +14,7 @@ import {
   Share2,
   Sparkles,
   Sticker,
+  UsersRound,
 } from '@lucide/vue'
 import { RouterLink, useRouter } from 'vue-router'
 import { useFeedStore } from '../stores/feed'
@@ -90,29 +91,35 @@ function sharePost() {
       <div class="h-fib-4 px-fib-1"></div>
     </div>
     <div
-      class="grid grid-cols-2 gap-fib-1 rounded-xl bg-slate-200/70 p-fib-1 transition-[margin] duration-200 ease-out motion-reduce:transition-none dark:bg-white/[0.06]"
+      role="group"
+      aria-label="Choose feed"
+      class="grid grid-cols-2 border-b border-slate-200 transition-[margin] duration-200 ease-out motion-reduce:transition-none dark:border-white/10"
       :class="isScrolled ? 'mb-0' : 'mb-fib-3'"
     >
       <button
         type="button"
-        class="type-label rounded-lg text-slate-500 transition dark:text-slate-400"
+        :aria-pressed="feed.activeTab === 'for-you'"
+        class="type-label relative flex items-center justify-center gap-fib-2 border-b-2 border-transparent px-fib-2 text-slate-500 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-500 dark:text-slate-400 dark:hover:text-white"
         :class="[
-          isScrolled ? 'py-fib-1' : 'py-fib-2',
-          { '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'for-you' },
+          isScrolled ? 'py-fib-2' : 'py-fib-3',
+          feed.activeTab === 'for-you' ? 'border-neutral-900 text-neutral-900 dark:border-neutral-200 dark:text-neutral-100' : '',
         ]"
         @click="feed.activeTab = 'for-you'"
       >
+        <Sparkles :size="17" :stroke-width="1.8" class="h-[17px] w-[17px]" aria-hidden="true" />
         For you
       </button>
       <button
         type="button"
-        class="type-label rounded-lg text-slate-500 transition dark:text-slate-400"
+        :aria-pressed="feed.activeTab === 'following'"
+        class="type-label relative flex items-center justify-center gap-fib-2 border-b-2 border-transparent px-fib-2 text-slate-500 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-neutral-500 dark:text-slate-400 dark:hover:text-white"
         :class="[
-          isScrolled ? 'py-fib-1' : 'py-fib-2',
-          { '!bg-white !text-neutral-800 shadow-sm dark:!bg-[#27272a] dark:!text-neutral-200': feed.activeTab === 'following' },
+          isScrolled ? 'py-fib-2' : 'py-fib-3',
+          feed.activeTab === 'following' ? 'border-neutral-900 text-neutral-900 dark:border-neutral-200 dark:text-neutral-100' : '',
         ]"
         @click="feed.activeTab = 'following'"
       >
+        <UsersRound :size="17" :stroke-width="1.8" class="h-[17px] w-[17px]" aria-hidden="true" />
         Following
       </button>
     </div>
