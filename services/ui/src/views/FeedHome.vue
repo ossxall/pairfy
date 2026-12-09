@@ -50,7 +50,7 @@ function sharePost() {
   <header class="sticky top-0 z-20 bg-[#f4f4f5]/70 backdrop-blur-md dark:bg-[#09090b]/70">
     <div class="flex h-fib-7 items-center justify-between px-fib-1">
       <div>
-        <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · COMMUNITY</p>
+        <p class="type-micro uppercase text-neutral-900 dark:text-neutral-300">PAIRFY · FEED</p>
         <h1 class="type-title-1 mt-fib-1">Home</h1>
       </div>
       <button type="button" aria-label="Highlights" class="rounded-xl p-fib-3 text-neutral-900 transition hover:bg-white dark:text-neutral-300 dark:hover:bg-white/5">
