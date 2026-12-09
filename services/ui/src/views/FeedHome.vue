@@ -125,7 +125,7 @@ function sharePost() {
     </div>
   </header>
 
-  <section aria-label="Create post" class="composer-card mb-fib-1 rounded-2xl border border-transparent p-fib-1 shadow-sm">
+  <section aria-label="Create post" class="composer-card mb-fib-1 mt-fib-4 rounded-2xl border border-transparent p-fib-1 shadow-sm">
     <div class="flex gap-fib-3">
       <img
         src="https://i.pravatar.cc/96?img=33"
