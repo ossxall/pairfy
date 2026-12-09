@@ -82,7 +82,7 @@ onMounted(() => feed.applyTheme())
       <!-- Left navigation -->
       <aside class="hidden md:block">
         <div class="sticky top-0 h-screen py-fib-2">
-          <div class="sidebar-panel flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#111114]">
+          <div class="sidebar-panel flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[var(--surface-app)] dark:border-white/10">
             <header class="flex shrink-0 items-center justify-between px-fib-3 pb-fib-3 pt-fib-4">
               <RouterLink to="/" aria-label="Pairfy, home" class="group flex min-w-0 items-center gap-fib-2 rounded-xl">
                 <span class="pairfy-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" aria-hidden="true">
@@ -110,7 +110,7 @@ onMounted(() => feed.applyTheme())
                 >
                   <span class="relative flex h-5 w-5 shrink-0 items-center justify-center">
                     <component :is="item.icon" :size="18" :stroke-width="item.active ? 2.1 : 1.8" aria-hidden="true" />
-                    <span v-if="item.badge" class="type-micro absolute -right-2 -top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-neutral-700 px-1 text-white ring-2 ring-white dark:bg-neutral-300 dark:text-neutral-950 dark:ring-[#111114]">{{ item.badge }}</span>
+                    <span v-if="item.badge" class="type-micro absolute -right-2 -top-2 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-neutral-700 px-1 text-white ring-2 ring-[var(--surface-app)] dark:bg-neutral-300 dark:text-neutral-950">{{ item.badge }}</span>
                   </span>
                   <span class="truncate" :class="item.active ? 'font-semibold' : 'font-medium'">{{ item.name }}</span>
                   <span v-if="item.active" class="sr-only">(current page)</span>
@@ -120,7 +120,7 @@ onMounted(() => feed.applyTheme())
             </nav>
 
             <section aria-label="Social network directory" class="sidebar-scroll min-h-0 flex-1 overflow-y-auto border-t border-slate-100 px-fib-3 pb-fib-3 dark:border-white/[0.07]">
-              <div class="sticky top-0 z-10 -mx-fib-3 flex items-center justify-between bg-white/95 px-fib-3 pb-fib-2 pt-fib-3 backdrop-blur dark:bg-[#111114]/95">
+              <div class="sticky top-0 z-10 -mx-fib-3 flex items-center justify-between bg-[var(--surface-app)]/95 px-fib-3 pb-fib-2 pt-fib-3 backdrop-blur">
                 <div>
                   <h2 class="type-label">Social landscape</h2>
                   <p class="type-micro mt-0.5 text-slate-500 dark:text-slate-400">A world of conversations</p>
