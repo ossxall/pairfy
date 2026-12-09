@@ -94,7 +94,7 @@ onMounted(() => feed.applyTheme())
                 </button>
               </div>
               <button type="button" class="flex w-full items-center gap-fib-2 rounded-xl p-fib-1 text-left transition hover:bg-slate-100/80 dark:hover:bg-white/[0.06]">
-                <span aria-hidden="true" class="type-caption flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-700 dark:bg-neutral-700 dark:text-slate-200">MD</span>
+                <img src="https://i.pravatar.cc/96?img=33" alt="My demo profile avatar" class="h-8 w-8 shrink-0 rounded-full bg-neutral-200 object-cover dark:bg-neutral-700" loading="lazy" decoding="async" />
                 <span class="min-w-0 flex-1">
                   <span class="type-caption block truncate font-semibold">My demo profile</span>
                   <span class="type-micro block truncate text-slate-500 dark:text-slate-400">@my_demo_profile</span>
