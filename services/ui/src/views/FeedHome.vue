@@ -126,7 +126,7 @@ function sharePost() {
     </div>
   </header>
 
-  <section aria-label="Create post" class="composer-card mb-fib-4 rounded-2xl border border-slate-200 p-fib-4 shadow-sm dark:border-white/10">
+  <section aria-label="Create post" class="composer-card mb-fib-1 rounded-2xl border border-transparent p-fib-4 shadow-sm">
     <div class="flex gap-fib-3">
       <img
         src="https://i.pravatar.cc/96?img=33"
@@ -164,6 +164,8 @@ function sharePost() {
       </div>
     </div>
   </section>
+
+  <div class="h-px bg-slate-200/70 dark:bg-white/[0.08]" aria-hidden="true"></div>
 
   <div v-if="feed.posts.length" class="feed-post-list flex flex-col">
     <template v-for="(post, index) in visiblePosts" :key="post.id">
